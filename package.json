@@ -1,0 +1,13 @@
+{
+  "name": "webaudiospectrum",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Real-time audio spectrum analyzer, spectrogram and oscilloscope in the browser. No build step and no dependencies: this file holds the version (tools/version.cjs copies it into the pages) and names the scripts.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/deftio/WebAudioSpectrum.git" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8000",
+    "version:set": "node tools/version.cjs"
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="bw_theme_alt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital audio and DSP primer · WebAudioSpectrum</title>
+<meta name="description" content="An introduction to digital audio and signal processing: sampling, aliasing, decibels, harmonics, the FFT, windows, spectrograms and pitch, with live figures.">
+<link rel="canonical" href="https://deftio.github.io/WebAudioSpectrum/primer.html">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WebAudioSpectrum">
+<meta property="og:title" content="Digital audio and DSP: a primer">
+<meta property="og:description" content="An introduction to digital audio and signal processing: sampling, aliasing, decibels, harmonics, the FFT, windows, spectrograms and pitch, with live figures.">
+<meta property="og:url" content="https://deftio.github.io/WebAudioSpectrum/primer.html">
+<meta property="og:image" content="https://deftio.github.io/WebAudioSpectrum/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://deftio.github.io/WebAudioSpectrum/img/og.png">
+<script src="vendor/bitwrench-lean.umd.min.js"></script>
+<script src="vendor/quikdown.umd.min.js"></script>
+<script src="js/styles.js"></script>
+</head>
+<body>
+
+<header class="was_topnav">
+  <nav class="was_topnav_in" aria-label="Main">
+    <a href="./" class="was_logo" aria-label="WebAudioSpectrum home"><img src="img/logo.svg" width="26" height="26" alt="">WebAudioSpectrum<span class="was_ver">v1.0.1</span></a>
+    <div class="was_tabs">
+      <a href="./" class="was_tab">Analyzer</a>
+      <a href="primer.html" class="was_tab was_active" aria-current="page">Primer</a>
+      <a href="guide.html" class="was_tab">Guide</a>
+    </div>
+    <div class="was_topnav_right">
+      <a href="https://github.com/deftio/WebAudioSpectrum" class="was_icon_btn" title="Source on GitHub" aria-label="Source on GitHub"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+      <span id="was_theme_slot"></span>
+    </div>
+  </nav>
+</header>
+
+<div class="was_hero">
+  <div class="was_hero_in">
+    <h1>Digital audio and DSP: a primer</h1>
+    <p>Sampling, decibels, harmonics, the FFT, windows and spectrograms, explained from scratch. The figures are live: change their settings and watch.</p>
+  </div>
+</div>
+
+<main class="was_main was_docmain">
+  <aside id="was_toc" class="was_toc"></aside>
+  <article id="was_doc" class="was_doc">
+    <p class="was_muted">Loading…</p>
+    <noscript><p>This page needs JavaScript. Read it <a href="https://github.com/deftio/WebAudioSpectrum/blob/main/docs/primer.md">on GitHub</a>.</p></noscript>
+  </article>
+  <nav class="was_docnext" aria-label="More">
+    <a href="./" class="was_docnav"><small>Back to</small>The analyzer</a>
+    <a href="guide.html" class="was_docnav was_docnav_next"><small>Next</small>Using the analyzer</a>
+  </nav>
+</main>
+
+<footer class="was_footer">
+  <div class="was_footer_in">
+    <span><img src="img/logo.svg" width="18" height="18" alt=""> WebAudioSpectrum v1.0.1 · MIT · built with <a href="https://github.com/deftio/bitwrench">bitwrench.js</a></span>
+    <nav class="was_footer_links" aria-label="Footer">
+      <a href="./">Analyzer</a>
+      <a href="primer.html">Primer</a>
+      <a href="guide.html">Guide</a>
+      <a href="https://github.com/deftio/WebAudioSpectrum">GitHub</a>
+      <a href="https://github.com/deftio/WebAudioSpectrum/blob/main/CHANGELOG.md">Changelog</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/dsp.js"></script>
+<script src="js/colormaps.js"></script>
+<script src="js/plots.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/site.js"></script>
+<script src="js/docs.js"></script>
+</body>
+</html>

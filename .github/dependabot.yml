@@ -1,0 +1,16 @@
+# The page has no npm dependencies: bitwrench is vendored in vendor/ and bumped
+# deliberately, after checking the release (see THIRD_PARTY_NOTICES.md).
+# GitHub Actions run with repository credentials, so keeping them current is
+# real supply-chain hygiene: proposed quarterly, as one grouped PR.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "quarterly"
+    commit-message:
+      prefix: "ci"
+    open-pull-requests-limit: 1
+    groups:
+      all-ci-actions:
+        patterns: ["*"]

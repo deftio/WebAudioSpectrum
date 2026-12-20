@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="was-logo-title">
+  <title id="was-logo-title">WebAudioSpectrum</title>
+  <defs>
+    <linearGradient id="was-bars" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3b0f70"/>
+      <stop offset=".35" stop-color="#8c2981"/>
+      <stop offset=".62" stop-color="#de4968"/>
+      <stop offset=".85" stop-color="#fe9f6d"/>
+      <stop offset="1" stop-color="#fcfdbf"/>
+    </linearGradient>
+    <clipPath id="was-clip"><rect x="0" y="0" width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="#120b1e"/>
+  <g clip-path="url(#was-clip)" fill="url(#was-bars)">
+    <rect x="16" y="70" width="10" height="42" rx="3"/>
+    <rect x="30" y="44" width="10" height="68" rx="3"/>
+    <rect x="44" y="26" width="10" height="86" rx="3"/>
+    <rect x="58" y="52" width="10" height="60" rx="3"/>
+    <rect x="72" y="36" width="10" height="76" rx="3"/>
+    <rect x="86" y="62" width="10" height="50" rx="3"/>
+    <rect x="100" y="80" width="10" height="32" rx="3"/>
+  </g>
+  <path d="M10 64 C 22 64, 24 40, 36 40 S 50 88, 62 88 S 76 50, 88 50 S 104 72, 118 66" fill="none" stroke="#6dff9c" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+</svg>

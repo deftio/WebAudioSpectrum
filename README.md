@@ -1,116 +1,112 @@
-# Web Audio Spectrum Analyzer
+# <a href="https://deftio.github.io/WebAudioSpectrum/"><img src="img/logo.svg" width="40" height="40" alt="WebAudioSpectrum logo" align="absmiddle"></a> WebAudioSpectrum
 
-A audio spectrum analyzer that visualizes real-time audio input from your microphone using the Web Audio API. This page provides three distinct visualizations to see audio signals in both time and frequency domains.
+**A real-time audio spectrum analyzer, spectrogram and oscilloscope that runs in your browser.**
+Use your microphone, a built-in test signal or an audio file. Nothing is installed and no audio leaves the page.
 
-See demo here: https://deftio.github.io/WebAudioSpectrum
+[![Version](https://img.shields.io/badge/version-1.0.1-ff7360.svg)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+[![CI](https://github.com/deftio/WebAudioSpectrum/actions/workflows/ci.yml/badge.svg)](https://github.com/deftio/WebAudioSpectrum/actions/workflows/ci.yml)
+[![No build step](https://img.shields.io/badge/build-none-teal.svg)](#run-it-locally)
 
-For a quick primer on time/frequency domains, FFTs, windowing, and common waveforms, see [AudioSpectra.md](AudioSpectra.md).
+[**Open the analyzer**](https://deftio.github.io/WebAudioSpectrum/) ·
+[Primer: digital audio and DSP](https://deftio.github.io/WebAudioSpectrum/primer.html) ·
+[Guide](https://deftio.github.io/WebAudioSpectrum/guide.html) ·
+[Changelog](CHANGELOG.md)
 
-## Features
+![A sawtooth at 440 Hz: the triggered waveform, its harmonic series on a log frequency axis, and a magma spectrogram showing an earlier sweep](img/screenshot.png)
 
-- **Oscilloscope (Time Domain)**: Shows the waveform of the audio signal over time
-  - Linear, logarithmic, and companding amplitude scaling modes
-  - Uses "classic" green phosphor display style
-- **Real-Time Frequency Spectrum**: Visualizes the frequency content of the audio signal
-  - Linear and logarithmic frequency scaling
-  - Optional Hamming window for improved frequency resolution
-- **Spectrogram (Time-Frequency)**: Shows how the spectrum evolves over time
-  - Waterfall-style display with color-coded intensity
-  - Displays the last 100 frames of spectral data
+## What you get
 
-## How to Use
+| | |
+|---|---|
+| **Oscilloscope** | The waveform, triggered on a rising zero crossing so periodic sounds stand still. Linear, μ-law or dB amplitude; 2 to 100 ms across the screen. |
+| **Spectrum** | FFT magnitude in dBFS on a linear or log frequency axis, as a line or as 1/3-octave bands. A full-scale sine reads 0 dB in every window. Peak hold and averaging. |
+| **Spectrogram** | The spectrum over time, newest at the top, in magma, inferno, viridis, plasma or other colormaps. |
+| **Readouts** | Dominant frequency, nearest note and cents, RMS and peak level with a meter and clip warning, bin width and window length. |
 
-### Prerequisites
-- A modern web browser that supports HTML5, JavaScript, and the Web Audio API.
-- Microphone access on the device running the analyzer.
+Sources: microphone (pick the input device), test signals (sine, square, triangle, sawtooth, log sweep, white and pink noise, with frequency and level), or an audio file (open it or drop it on the plots). Test signals and files can be played through your speakers.
 
-### Running the Analyzer
-1. Open `index.html` in your browser (or visit the demo link above)
-2. Click the "Start Sampling" button to begin capturing audio from your microphone
-3. Toggle visualizations and settings using the control buttons:
-   - **Show/Hide Oscilloscope**: Toggle the time-domain waveform display
-   - **Scope Scale**: Cycle through Linear/Log/Compand amplitude scaling (when oscilloscope is visible)
-   - **Scale**: Switch between Linear/Log frequency scaling for spectrum and spectrogram
-   - **Window**: Toggle between Rectangular/Hamming windowing functions
+Plus: hover help on every control, six window functions, FFT sizes from 1024 to 32768, display range from 60 to 140 dB, hover readouts on every plot, freeze, save as PNG, full screen, keyboard shortcuts, dark and light themes. Settings are remembered.
 
-## Technical Details
+![The analyzer during a 20 Hz to 20 kHz sweep](img/demo.gif)
 
-### Components
-- `index.html`: The HTML file that hosts the application.
-- `audioSpectrum.js`: The JavaScript file that handles audio processing and visualization.
+## Things to try
 
+- **Square wave:** only odd harmonics, falling 6 dB per octave. **Triangle:** odd harmonics, falling 12 dB per octave. **Sawtooth:** every harmonic.
+- **Sweep with the log scale:** a straight line in the spectrogram, because a log sweep spends equal time in each octave.
+- **Pink noise in 1/3-octave view:** flat bands. White noise rises 3 dB per octave (1 dB per band).
+- **Windows on a sine:** rectangular shows wide leakage skirts, Blackman-Harris almost none, flat top the most accurate level.
+- **Whistle or sing** and read the note off the display.
 
-### Key Functions
-- `updateSpectrum()`: Main animation loop coordinating all visualizations
-- `drawOscilloscope()`: Renders the time-domain waveform with configurable scaling
-- `drawSpectrum()`: Renders the frequency spectrum using FFT data
-- `drawSpectrogram()`: Updates the time-frequency waterfall display
-- `applyScaling()`: Handles linear/logarithmic frequency axis scaling
+## Keyboard
 
-## Understanding the Visualizations
+| Key | Does | Key | Does |
+|---|---|---|---|
+| <kbd>Enter</kbd> | Start or stop | <kbd>C</kbd> | Next colormap |
+| <kbd>Space</kbd> | Freeze | <kbd>B</kbd> | Line or 1/3-octave view |
+| <kbd>L</kbd> | Linear or log frequency | <kbd>P</kbd> | Peak hold |
+| <kbd>W</kbd> | Next window | <kbd>O</kbd> | Show or hide the scope |
+| <kbd>A</kbd> | Next averaging setting | <kbd>F</kbd> / <kbd>S</kbd> | Full screen / save PNG |
 
-### Oscilloscope (Time Domain)
+## How it measures
 
-The oscilloscope displays the audio waveform as it varies over time, showing the instantaneous amplitude of the signal. This is the most direct representation of what your microphone "hears."
+- **Input.** The microphone is opened with echo cancellation, noise suppression and automatic gain turned off, so you see the signal the hardware gives, not the browser's voice processing. The microphone is never played back.
+- **Analysis.** Two `AnalyserNode`s are used only as sample taps. The spectrum is computed in [`js/dsp.js`](js/dsp.js): a periodic window, a radix-2 FFT, and power scaled so that a full-scale sine reads 0 dBFS at its bin (the window's coherent gain is divided out). Averaging is exponential, on power.
+- **Peak readout.** Parabolic interpolation on the dB values gives the frequency; the level is corrected by the window's response at that offset, so it is accurate to about 0.1 dB with every window but rectangular.
+- **Bands.** 1/3-octave bands (base 2, 1 kHz reference) sum bin power and divide by the window's equivalent noise bandwidth, so a sine in a band reads its own level.
+- **Resolution.** Bin width is sample rate / FFT size (11.7 Hz at 48 kHz and 4096 points), the window spans FFT size / sample rate (85 ms). Larger FFTs resolve closer frequencies and react more slowly. The resolution readout also shows the window's noise bandwidth.
 
-- **X-axis**: Time (approximately 46 milliseconds of audio at 44.1kHz sampling rate)
-- **Y-axis**: Amplitude (air pressure variations)
-- **Scaling modes**:
-  - **Linear**: Direct representation of the signal amplitude
-  - **Log**: Enhances small signals using logarithmic scaling, useful for viewing quiet sounds
-  - **Compand**: Compresses large amplitudes while expanding small ones, allowing both loud and quiet signals to be visible simultaneously.  For more on companding, visit the companion repo here [companders](https://github.com/deftio/companders)
+The [Guide](https://deftio.github.io/WebAudioSpectrum/guide.html) ([Markdown](docs/guide.md)) covers every control and the reasons behind each of these choices, with measured accuracy. The [Primer](https://deftio.github.io/WebAudioSpectrum/primer.html) ([Markdown](docs/primer.md)) introduces digital audio and DSP from scratch, with live figures.
 
-### Frequency Spectrum (Frequency Domain)
+## Run it locally
 
-The spectrum analyzer shows which frequencies are present in the audio signal and their relative strengths. This is computed using the Fast Fourier Transform (FFT), which decomposes the time-domain signal into its constituent frequencies.
+There is no build step and nothing to install.
 
-- **X-axis**: Frequency (0 Hz to ~22 kHz, half the sampling rate)
-- **Y-axis**: Magnitude (strength of each frequency component)
-- **Scaling modes**:
-  - **Linear frequency**: Equal spacing between frequencies (e.g., 100Hz, 200Hz, 300Hz...)
-  - **Log frequency**: Logarithmic spacing that better represents how we perceive pitch (each octave gets equal space)
+```sh
+git clone https://github.com/deftio/WebAudioSpectrum
+cd WebAudioSpectrum
+python3 -m http.server 8000      # or: npx http-server
+```
 
-### Spectrogram (Time-Frequency Domain)
+Open http://localhost:8000/. The Primer and Guide load their text with `fetch`, so they need a server; the analyzer itself also opens straight from disk. Browsers allow microphone access only on `https://` pages and on `localhost`. Opening `index.html` from disk works for test signals and files, and for the microphone in most browsers.
 
-The spectrogram combines time and frequency information, showing how the frequency content evolves over time. Think of it as a "musical score" of the audio, where you can see both what frequencies are present and when they occur.
+Tested in Chrome. It uses only standard Web Audio, canvas and media APIs, which current Edge, Firefox and Safari also support; reports from other browsers are welcome.
 
-- **X-axis**: Frequency (same as the spectrum analyzer)
-- **Y-axis**: Time (newest data at bottom, scrolling upward)
-- **Color**: Intensity (darker = stronger frequency component)
+## Troubleshooting
 
-## Windowing and Signal Processing
+| Problem | Fix |
+|---|---|
+| "Microphone access was blocked" | Allow the microphone from the icon in the address bar, then press Start again. |
+| No microphone in the list | The device list appears after permission is granted. Check the operating system's privacy settings for the browser. |
+| Flat line on the scope | The input is silent or muted. The level readout shows −∞ dBFS. |
+| The spectrum is too jumpy or too slow | Change **Avg**, or use a smaller FFT for faster response. |
+| A file will not play | The browser cannot decode that format. Try WAV, MP3, AAC or Ogg. |
 
-### Why Windowing?
+## Project layout
 
-When we take a chunk of audio for FFT analysis, we're essentially "cutting out" a piece of a continuous signal. This abrupt cutting creates artificial high-frequency components (spectral leakage) that weren't in the original signal. Windowing functions taper the signal smoothly to zero at the edges, reducing these artifacts.
-
-### Window Functions
-
-- **Rectangular Window**: No windowing - the signal is cut abruptly. This preserves the best frequency resolution but has the most spectral leakage.
-- **Hamming Window**: Applies a raised cosine taper to the signal edges. This reduces spectral leakage at the cost of slightly reduced frequency resolution. The Hamming window follows the formula: `w(n) = 0.54 - 0.46 * cos(2πn/(N-1))`
-
-### FFT Size and Resolution
-
-The analyzer uses an FFT size of 2048 samples, which provides:
-- **Frequency resolution**: ~21.5 Hz bins at 44.1kHz sampling rate (44100/2048)
-- **Time resolution**: ~46 ms window duration (2048/44100)
-
-There's always a trade-off: larger FFT sizes give better frequency resolution but poorer time resolution, while smaller FFT sizes do the opposite.
-
-### Amplitude Scaling
-
-Different scaling modes help visualize different aspects of the signal:
-- **Linear amplitude**: Shows true relative strengths but can make quiet signals invisible
-- **Logarithmic amplitude**: Compresses the dynamic range, making quiet signals more visible (useful for audio work where we care about signals across many orders of magnitude)
-- **Companding**: A hybrid approach that provides good visibility for both loud and quiet signals
+| File | What it is |
+|---|---|
+| `index.html` | The analyzer page: metadata, header, footer. The analyzer itself is built by `js/app.js`. |
+| `primer.html`, `guide.html` | Documentation pages; their text is `docs/primer.md` and `docs/guide.md`, rendered by `js/docs.js` with quikdown. |
+| `js/figures.js` | The Primer's live figures. |
+| `js/site.js` | Shared by all pages: the light/dark switch. |
+| `js/dsp.js` | FFT, windows, spectrum, peak, bands, levels, trigger, note names, axis ticks. No DOM; runs in Node for the tests. |
+| `js/colormaps.js` | Colormap lookup tables. |
+| `js/plots.js` | Canvas renderers for the scope, spectrum and spectrogram. |
+| `js/audio.js` | The Web Audio graph and the three sources. |
+| `js/app.js` | The interface, built with [bitwrench.js](https://github.com/deftio/bitwrench); settings and the render loop. |
+| `js/styles.js` | Theme and styles, written as data with `bw.css()`. |
+| `vendor/` | bitwrench 2.1.17 (lean build) and quikdown 1.3.8, with licences and checksums. |
+| `tests/` | `npm test` (Node's built-in runner, no dependencies). |
+| `tools/` | `version.cjs` sets the version; optional browser smoke test and README image capture (need Playwright). |
+| `dev/` | Earlier versions, kept for reference. |
 
 ## Contributing
 
-Contributions to the project are welcome! Please adhere to the following guidelines:
-- Fork the repository and create your feature branch.
-- Ensure your code adheres to the existing style to maintain consistency.
-- Submit a pull request with a clear description of your changes.
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm test` before sending a change, and try it in a browser.
 
-## License
+## Licence
 
-This project is released under the MIT License. See the `LICENSE` file for more information.
+MIT; see [LICENSE.txt](LICENSE.txt). Third-party components and their licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Related: [companders](https://github.com/deftio/companders), the companding used by the oscilloscope's μ-law scale.

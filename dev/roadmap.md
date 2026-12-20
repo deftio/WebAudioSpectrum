@@ -1,112 +1,40 @@
-# WebAudioSpectrum Development Roadmap
+# WebAudioSpectrum roadmap
 
-## Documentation Improvements
+What 1.0.0 delivered from the earlier roadmap, and what is still open. Details of 1.0.0 are in
+[CHANGELOG.md](../CHANGELOG.md).
 
-### README.md Enhancements
-- [ ] Add Prerequisites section with browser compatibility matrix (Chrome, Firefox, Edge)
-- [ ] Note HTTPS/localhost requirement for microphone access
-- [ ] Add screenshots of spectrum analyzer and spectrogram visualizations
-- [ ] Clarify difference between index.html and singlepage.html implementations
-- [ ] Expand usage instructions with interpretation guide for visualizations
-- [ ] Document technical specifications (FFT size: 2048, frequency range, sampling rate)
-- [ ] Add troubleshooting section for common issues:
-  - Microphone permission errors
-  - Browser security policies
-  - AudioContext autoplay restrictions
-- [ ] Include performance considerations and optimal browser settings
+## Done in 1.0.0
 
-## UI/UX Improvements
+- README: screenshots, browser and https/localhost notes, troubleshooting, measurement notes.
+- Consistent interface (bitwrench), no Bootstrap, dark and light themes, responsive layout.
+- Colormaps (perceptual, phosphor, grayscale), state shown in every control.
+- dB axis on the spectrum, time axis on the spectrogram, frequency labels on both.
+- Friendly errors for microphone permission, missing devices, insecure pages.
+- Canvases sized for `devicePixelRatio` and redrawn on resize; spectrogram ring buffer instead of a full redraw.
+- Keyboard shortcuts, ARIA labels, live status region.
+- Peak frequency, note and cents, levels, 1/3-octave bands.
+- FFT size selector, image export, settings saved between visits.
+- Code split into files with no global state outside `WAS`; unit tests; CI; contributing guide.
+- The oscilloscope from `singlepage.html` merged into the main page, with a trigger.
 
-### Visual Design
-- [ ] Standardize button styling - all buttons should use consistent Bootstrap classes
-- [ ] Implement responsive canvas sizing instead of fixed vh units
-- [ ] Optimize mobile layout - reduce body margins and maximize canvas space
-- [ ] Implement professional color scheme options:
-  - Scientific (blue-green gradient)
-  - Heat map (current red-based)
-  - Grayscale for accessibility
-
-### Functional Enhancements
-- [ ] Update button labels to show current state (e.g., "Scale: Linear" vs "Scale: Logarithmic")
-- [ ] Add loading spinner during microphone permission request
-- [ ] Implement user-friendly error messages with recovery suggestions
-- [ ] Add axis labels and frequency markers to canvases
-- [ ] Include decibel scale on spectrum display
-- [ ] Add time scale to spectrogram
-
-## Technical Improvements
-
-### Bug Fixes
-- [ ] Implement proper canvas scaling for retina displays using devicePixelRatio
-- [ ] Add proper HTML5 semantic structure and lang attribute
-- [ ] Remove unnecessary Bootstrap JS bundle (only using CSS)
-- [ ] Fix potential memory leaks in spectrogram data management
-
-### Performance Optimizations
-- [ ] Implement debouncing for window resize events
-- [ ] Add FPS counter and performance monitoring
-- [ ] Optimize canvas drawing with offscreen buffers
-- [ ] Add option to reduce FFT size for lower-end devices
-
-### Accessibility
-- [ ] Add ARIA labels to all interactive elements
-- [ ] Implement keyboard navigation (spacebar for start/stop, arrow keys for settings)
-- [ ] Add alternative data representation (numerical peak frequencies)
-- [ ] Include screen reader announcements for state changes
-
-### Code Quality
-- [ ] Refactor inline styles to external CSS file
-- [ ] Implement module pattern to avoid global scope pollution
-- [ ] Extract magic numbers to configuration constants
-- [ ] Add JSDoc comments for all functions
-- [ ] Implement error boundaries and graceful degradation
-
-## Feature Integration: Oscilloscope
+## Open
 
 ### Analysis
-The singlepage.html contains a valuable oscilloscope visualization that's missing from the main index.html implementation. This provides time-domain visualization that complements the frequency-domain displays.
+- [ ] Frequency zoom (drag to select a range on the spectrum).
+- [ ] Pitch detection by autocorrelation or YIN, for voices and instruments whose fundamental is weak.
+- [ ] A- and C-weighting for the level meter and bands.
+- [ ] Stereo input: two traces, or a phase scope (Lissajous).
+- [ ] Transfer function / frequency response with the sweep or pink noise as reference.
+- [ ] Record a short clip and analyse it offline at higher resolution.
 
-### Implementation Plan: Unified Interface
-- Merge oscilloscope feature from singlepage.html into index.html
-- Add oscilloscope as the top canvas (time-domain view)
-- Include toggle button to show/hide oscilloscope for space efficiency
-- Maintain compact layout to fit above the fold
-- Benefits:
-  - Single, feature-complete implementation
-  - Better user experience
-  - Easier maintenance
-  - Complete audio visualization suite in one page
+### Display
+- [ ] Spectrogram speed control and longer history.
+- [ ] Horizontal (time left to right) spectrogram layout.
+- [ ] Marker readouts: place two cursors and read the difference.
 
-### Implementation Priority
-1. **Phase 1**: Add oscilloscope to index.html with toggle button
-2. **Phase 2**: Improve UI aesthetics while maintaining compactness
-3. **Phase 3**: Optimize performance and add accessibility features
-
-## Future Features
-
-### Advanced Audio Analysis
-- [ ] Peak frequency detection and labeling
-- [ ] Note detection (musical note identification)
-- [ ] Frequency band analysis (bass, mid, treble levels)
-- [ ] Audio recording and playback capabilities
-- [ ] Waterfall display option for spectrogram
-
-### User Customization
-- [ ] Adjustable FFT size selector
-- [ ] Custom frequency range zoom
-- [ ] Color theme picker
-- [ ] Layout customization (vertical/horizontal arrangements)
-- [ ] Export visualizations as images
-
-### Technical Enhancements
-- [ ] WebGL rendering for better performance
-- [ ] Web Workers for FFT processing
-- [ ] PWA support for offline usage
-- [ ] MIDI input support for instrument analysis
-
-## Development Workflow Improvements
-- [ ] Add ESLint configuration
-- [ ] Implement GitHub Actions for deployment
-- [ ] Add simple test suite for core functionality
-- [ ] Create development server script with hot reload
-- [ ] Add contributing guidelines
+### Technical
+- [ ] Move the FFT to a Worker or AudioWorklet for very large sizes.
+- [ ] Optional WebGL spectrogram.
+- [ ] Offline use (service worker) on top of the web manifest.
+- [ ] Browser smoke test in CI (Playwright), and reports from Firefox and Safari.
+- [ ] ESLint configuration.
